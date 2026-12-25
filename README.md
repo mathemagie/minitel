@@ -1,5 +1,13 @@
 # Minitel — Piloter un terminal Télic Alcatel depuis un Mac en USB-C
 
+## Structure du projet
+
+- `README.md` — guide de connexion et d’utilisation.
+- `idea.md` — idées d’applications.
+- `img/` — photos du Minitel.
+- `web/index.html` — page d’accueil publiée avec GitHub Pages.
+- `examples/` — programmes Python et Rust et leurs instructions.
+
 Le Mac peut envoyer des pages personnalisées au Minitel et recevoir les touches de son clavier. Le montage utilise la prise arrière, sans démontage, sans soudure et sans ligne téléphonique.
 
 ## Appareil identifié sur les photos
