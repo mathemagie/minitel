@@ -47,62 +47,17 @@ Le Minitel conserve sa propre alimentation secteur. Le câble USB transporte les
 
 Pour commencer, conserver les réglages d’origine du **M1B en mode local Vidéotex**. La prise série fonctionne à **1 200 bauds** au format **7E1** (7 bits de données, parité paire et 1 bit d’arrêt). Le M1B accepte aussi 300 et 4 800 bauds. Les deux appareils doivent toujours utiliser le même débit.
 
-### 1. Préparer Python sur le Mac
+### Démarrer un programme
 
-Avec Python 3 installé, ouvrir le Terminal et exécuter les commandes suivantes.
-
-```sh
-cd ~/mesprojets/perso/Minitel
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install pyserial
-```
-
-### 2. Repérer le port série
-
-Exécuter cette commande avant puis après avoir branché le câble USB au Mac.
+Repérer le port série en exécutant 
 
 ```sh
 ls /dev/cu.*
 ```
 
-Le nouveau nom, par exemple `/dev/cu.usbserial-XXXX`, correspond au câble. Rebrancher le Minitel sur le secteur, l’allumer et attendre le `F` en haut à droite.
+Le nouveau nom, par exemple `/dev/cu.usbserial-XXXX`, correspond au câble. Allumer le Minitel en mode local, puis suivre les instructions de préparation et de lancement dans le [guide des exemples Python et Rust](examples/README.md).
 
-### 3. Tester l’affichage et le clavier
-
-Dans le même Terminal, coller le bloc suivant après avoir remplacé `/dev/cu.usbserial-XXXX` par le nom relevé à l’étape précédente. Quand le Mac le demande, appuyer sur la touche **A du Minitel** dans les 15 secondes.
-
-```sh
-python - <<'PY'
-import serial
-
-with serial.Serial(
-    "/dev/cu.usbserial-XXXX",
-    baudrate=1200,
-    bytesize=7,
-    parity="E",
-    stopbits=1,
-    timeout=15,
-) as minitel:
-    minitel.write(b"\x0c")  # Efface la page et ramène le curseur en haut
-    minitel.write(b"       3615 MINITEL\r\n\r\n")
-    minitel.write(b"   BONJOUR AURELIEN !\r\n")
-    minitel.flush()
-    print("Appuie sur A sur le clavier du Minitel (15 secondes).")
-    touche = minitel.read(1)
-    if touche in (b"A", b"a"):
-        print("Le Mac a reçu la lettre A.")
-    elif touche:
-        print("Autre octet reçu sur le Mac :", repr(touche))
-    else:
-        print("Aucune donnée reçue en 15 secondes.")
-PY
-```
-
-- **Mac → Minitel** — l’écran doit afficher `3615 MINITEL`, puis `BONJOUR AURELIEN !` deux lignes plus bas.
-- **Minitel → Mac** — le Terminal doit afficher `Le Mac a reçu la lettre A.` Voir le A sur l’écran du Minitel seul ne suffit pas à vérifier le retour vers le Mac.
-
-Si le texte est illisible, rétablir les 1 200 bauds sur le M1B en appuyant simultanément sur `Fnct` et `P`, puis en les relâchant avant de taper `1`. Relancer ensuite le test. Pour les premiers essais, utiliser du texte sans accents. Les caractères accentués demandent un encodage adapté au Vidéotex.
+Si le texte est illisible, rétablir les 1 200 bauds sur le M1B en appuyant simultanément sur `Fnct` et `P`, puis en les relâchant avant de taper `1`. Relancer ensuite le programme. Pour les premiers essais, utiliser du texte sans accents. Les caractères accentués demandent un encodage adapté au Vidéotex.
 
 ## Idées de projets
 
@@ -115,6 +70,14 @@ En mode Vidéotex, une page offre 40 colonnes et 24 lignes utiles, plus une lign
 - **3615 DOMOTIQUE** et **3615 JEUX** — commander des objets connectés ou jouer au clavier.
 
 Une page web locale dans Chrome pourrait servir à composer et envoyer les écrans depuis le Mac. Pour une installation autonome, un Raspberry Pi Zero 2 W connecté en Wi-Fi pourrait ensuite prendre le relais du Mac.
+
+## Programmes Python et Rust
+
+Deux exemples autonomes sont disponibles dans [`examples/`](examples/README.md). Chacun efface l’écran, affiche une courte page puis lit les octets transmis par le clavier et les affiche dans le Terminal.
+
+En Python, installer `pyserial` et lancer `python examples/minitel.py /dev/cu.usbserial-XXXX`. En Rust, aller dans `examples/minitel-rust` et lancer `cargo run --release -- /dev/cu.usbserial-XXXX`. Remplacer le port par celui détecté sur l’ordinateur. Les deux exemples utilisent 1 200 bauds en 7E1 par défaut, avec un paramètre pour changer le débit. Ils affichent les octets reçus, car les touches de fonction peuvent transmettre des séquences dépendant du mode du Minitel.
+
+La lecture réelle du clavier et les commandes d’affichage de ces exemples restent à valider avec le Minitel et le câble USB connectés.
 
 ## Documentation
 

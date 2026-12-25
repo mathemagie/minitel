@@ -1,0 +1,4 @@
+# Caches et exécutables locaux
+__pycache__/
+*.py[cod]
+examples/minitel-rust/target/

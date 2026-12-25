@@ -1,0 +1,9 @@
+[package]
+name = "minitel-terminal"
+version = "0.1.0"
+edition = "2021"
+description = "Exemple série pour écrire sur un Minitel et lire son clavier"
+license = "MIT"
+
+[dependencies]
+serialport = "4"
