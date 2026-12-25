@@ -61,7 +61,7 @@ Si le texte est illisible, rétablir les 1 200 bauds sur le M1B en appuyant simu
 
 ## Idées de projets
 
-En mode Vidéotex, une page offre 40 colonnes et 24 lignes utiles, plus une ligne de service. Les caractères en mosaïque permettent de dessiner des formes et de reproduire des images simplifiées. Le M1B propose aussi un affichage de texte sur 80 colonnes en mode mixte ou téléinformatique.
+À la mise sous tension, le Minitel 1B démarre en mode Vidéotex à 40 colonnes, avec 25 rangées dont la rangée 00 réservée aux messages de service. Les caractères en mosaïque permettent de dessiner des formes et de reproduire des images simplifiées. Le M1B propose aussi un affichage de texte sur 80 colonnes en mode mixte ou téléinformatique.
 
 - **3615 GPT** — discuter avec une IA depuis le clavier du Minitel.
 - **3615 METEO** et **3615 NEWS** — consulter les prévisions et les actualités.
@@ -73,11 +73,11 @@ Une page web locale dans Chrome pourrait servir à composer et envoyer les écra
 
 ## Programmes Python et Rust
 
-Deux exemples autonomes sont disponibles dans [`examples/`](examples/README.md). Chacun efface l’écran, affiche une courte page puis lit les octets transmis par le clavier et les affiche dans le Terminal.
+Deux exemples autonomes sont disponibles dans [`examples/`](examples/README.md). Chacun efface l’écran, affiche une courte page puis lit les octets transmis par le clavier et les affiche dans le Terminal. D’après les spécifications du Minitel 1B, la liaison est bidirectionnelle en mode local. Les touches ordinaires sont transmises au périphérique. Les touches de fonction seules peuvent ne rien envoyer en mode Vidéotex, et leurs codes dépendent du mode du clavier.
 
 En Python, installer `pyserial` et lancer `python examples/minitel.py /dev/cu.usbserial-XXXX`. En Rust, aller dans `examples/minitel-rust` et lancer `cargo run --release -- /dev/cu.usbserial-XXXX`. Remplacer le port par celui détecté sur l’ordinateur. Les deux exemples utilisent 1 200 bauds en 7E1 par défaut, avec un paramètre pour changer le débit. Ils affichent les octets reçus, car les touches de fonction peuvent transmettre des séquences dépendant du mode du Minitel.
 
-La lecture réelle du clavier et les commandes d’affichage de ces exemples restent à valider avec le Minitel et le câble USB connectés.
+La lecture réelle du clavier et les commandes d’affichage de ces exemples restent à valider avec le Minitel et le câble USB connectés. Voir la [broche et les caractéristiques électriques de la prise](https://jbellue.github.io/stum1b/#2-3) dans les spécifications.
 
 ## Documentation
 
